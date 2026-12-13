@@ -51,7 +51,7 @@ export default function PastEventsPage() {
                   <div className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: "var(--accent)" }}>{event.date}</div>
                   <h2 className="text-xl font-bold mb-2 group-hover:text-blue-600 transition-colors">{event.title}</h2>
                   <p className="text-sm mb-3" style={{ color: "var(--text-muted)" }}>{event.description}</p>
-                  <div className="text-xs" style={{ color: "var(--text-muted)" }}>
+                  <div className="text-lg md:text-xl font-bold leading-tight" style={{ color: "var(--text-muted)", fontFamily: "'League Spartan', sans-serif" }}>
                     {event.talks.map((talk) => talk.speaker).join(" · ")}
                   </div>
                 </div>
