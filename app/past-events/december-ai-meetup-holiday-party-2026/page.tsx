@@ -1,43 +1,109 @@
 import type { Metadata } from "next";
-import fs from "node:fs";
-import path from "node:path";
+import Image from "next/image";
+import Link from "next/link";
+import SiteHeader from "../../components/SiteHeader";
 
-const pageUrl =
-  "https://christchurch-ai.com/past-events/december-ai-meetup-holiday-party-2026";
+const pageUrl = "https://christchurch-ai.com/past-events/december-ai-meetup-holiday-party-2026";
+const meetupUrl = "https://www.meetup.com/christchurch-ai/events/317333987/";
+const photoCollectionUrl = "https://www.dropbox.com/scl/fo/817hx19qjdtylhn3ovaui/AC1my7AIGa30XTMTAUtIE78?rlkey=o3pr3hho81frkdmwjsiths4nt&dl=0";
+const imageBase = "/december-2026/";
 
 export const metadata: Metadata = {
   title: "December AI Meetup – Holiday Party | Christchurch AI",
-  description:
-    "A recap of Christchurch AI's December 2026 holiday party, featuring four rapid-fire community AI demos, a Christmas raffle, networking, and event photos.",
+  description: "A recap of Christchurch AI's December 2026 holiday party, featuring four rapid-fire community AI demos, a Christmas raffle, networking, and event photos.",
   alternates: { canonical: pageUrl },
   openGraph: {
     title: "December AI Meetup – Holiday Party | Christchurch AI",
-    description:
-      "Four local AI demos, Christmas prizes, networking, and festive community highlights from Christchurch AI's December 2026 meetup.",
+    description: "Four local AI demos, Christmas prizes, networking, and festive community highlights from Christchurch AI's December 2026 meetup.",
     url: pageUrl,
+    images: [`https://christchurch-ai.com${imageBase}chchai1226-header.jpg`],
   },
 };
 
-function loadRecap() {
-  const source = fs.readFileSync(
-    path.join(
-      process.cwd(),
-      "public/recaps/december-ai-meetup-holiday-party-2026.html",
-    ),
-    "utf8",
-  );
-  const styles = source.match(/<style>([\s\S]*?)<\/style>/i)?.[1] ?? "";
-  const body = source.match(/<body>([\s\S]*?)<\/body>/i)?.[1] ?? source;
-  return { styles, body };
-}
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Event",
+  name: "December AI Meetup – Holiday Party",
+  description: "Christchurch AI's December 2026 holiday party with four rapid-fire community AI demonstrations.",
+  startDate: "2026-12-14T17:00:00+13:00",
+  endDate: "2026-12-14T20:00:00+13:00",
+  eventStatus: "https://schema.org/EventCompleted",
+  eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+  isAccessibleForFree: true,
+  image: `https://christchurch-ai.com${imageBase}chchai1226-header.jpg`,
+  location: { "@type": "Place", name: "EPIC Innovation Centre", address: { "@type": "PostalAddress", streetAddress: "78-100 Manchester St", addressLocality: "Christchurch", addressRegion: "Canterbury", addressCountry: "NZ" } },
+  organizer: { "@type": "Organization", name: "Christchurch Artificial Intelligence", url: "https://christchurch-ai.com" },
+  performer: ["Dan Randow and Walter Logeman", "Ed Dijamco", "Bruno Ynoue", "Andrew Crump"].map((name) => ({ "@type": "Person", name })),
+  url: pageUrl,
+};
+
+const gallery = [
+  ["chchai1226-talking-1.jpg", "Networking at EPIC Innovation"],
+  ["chchai1226-food-1.jpg", "A festive spread of food and refreshments"],
+  ["chchai1226-cmh-speaking-4.jpg", "The holiday party opening"],
+  ["chchai1226-cmh-speaking-3.jpg", "The year-in-review and introductions"],
+  ["chchai1226-demo-dan-1.jpg", "Dan Randow and Walter Logeman’s community demo"],
+  ["chchai1226-demo-dan-2.jpg", "A moment from the AI couples-coaching demo"],
+  ["chchai1226-demo-bruno.jpg", "Bruno Ynoue presenting AI tools for the factory floor"],
+  ["chchai1226-audience-2.jpg", "A lively audience discussion"],
+  ["chchai1226-audience-3.jpg", "Audience participation during the evening"],
+  ["chchai1226-raffle-1.jpg", "Drawing the Christmas raffle"],
+  ["chchai1226-raffle-2.jpg", "A moment from the Christmas raffle"],
+  ["chchai1226-talking-2.jpg", "Connecting with attendees"],
+  ["chchai1226-talking-4.jpg", "Good conversation and festive cheer"],
+  ["chchai1226-talking-5.png", "Catching up with the Christchurch AI community"],
+  ["chchai1226-cmh-speaking-1.jpg", "Closing announcements and thanks"],
+];
+
+const selfies = ["chchai1226-anime-selfie-2.png", "chchai1226-anime-selfie-3.png", "chchai1226-anime-selfie-4.png", "chchai1226-anime-selfie-5.png", "chchai1226-anime-selfie-6.png", "chchai1226-anime-selfie-8.png"];
 
 export default function December2026PastEventPage() {
-  const recap = loadRecap();
-
   return (
-    <>
-      <style dangerouslySetInnerHTML={{ __html: recap.styles }} />
-      <div dangerouslySetInnerHTML={{ __html: recap.body }} />
-    </>
+    <div className="min-h-screen" style={{ background: "var(--background)" }}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <SiteHeader />
+      <article className="max-w-3xl mx-auto px-6 py-16">
+        <div className="flex items-center gap-2 text-sm mb-8" style={{ color: "var(--text-muted)" }}>
+          <Link href="/" className="hover:text-white transition-colors">Home</Link><span>/</span>
+          <Link href="/past-events" className="hover:text-white transition-colors">Past Events</Link><span>/</span>
+          <span style={{ color: "var(--foreground)" }}>December 2026</span>
+        </div>
+
+        <div className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: "var(--accent)" }}>Christchurch AI Meetup · December 2026</div>
+        <h1 className="text-4xl font-bold mb-4 leading-tight">December AI Meetup – Holiday Party</h1>
+        <p className="text-lg mb-6" style={{ color: "var(--text-muted)" }}>Monday, 14 December 2026 · EPIC Innovation Centre, Christchurch</p>
+        <div className="flex flex-wrap gap-3 mb-8 text-sm" style={{ color: "var(--text-muted)" }}>
+          <span>🎄 <strong>Four community demos</strong> — rapid-fire AI projects</span><span>·</span><span>🎁 <strong>Christmas raffle</strong> — prizes and AI opportunities</span>
+        </div>
+
+        <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden mb-10 border" style={{ borderColor: "var(--border)" }}>
+          <Image src={`${imageBase}chchai1226-header.jpg`} alt="Christchurch AI December 2026 holiday party at EPIC Innovation" fill className="object-cover" priority />
+        </div>
+
+        <section className="rounded-2xl border p-6 mb-10" style={{ borderColor: "var(--border)", background: "var(--muted)" }}>
+          <div className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: "var(--accent)" }}>Event resources</div>
+          <h2 className="text-2xl font-bold mb-3">Relive the evening</h2>
+          <p className="mb-5" style={{ color: "var(--text-muted)" }}>Browse the complete curated collection of 22 event photographs and AI-transformed selfies.</p>
+          <a href={photoCollectionUrl} target="_blank" rel="noopener noreferrer" className="inline-block px-6 py-3 rounded-full font-semibold transition-opacity hover:opacity-90" style={{ background: "var(--accent)", color: "#ffffff" }}>View the photo collection →</a>
+        </section>
+
+        <section className="space-y-8 text-base leading-relaxed" style={{ color: "var(--text-muted)" }}>
+          <p>What better way to wrap up another year of Christchurch AI than with a room full of local AI enthusiasts, four live demos, Christmas prizes, and plenty of good conversation?</p>
+          <p>After looking back on the year’s events, we invited four local builders to share their latest AI projects in a series of rapid-fire demonstrations. Together, they showed just how much is being built with AI here in Canterbury.</p>
+
+          <div className="rounded-2xl border p-6" style={{ borderColor: "var(--border)", background: "var(--muted)" }}><div className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: "var(--accent)" }}>Demo 1 · Dan Randow and Walter Logeman</div><h2 className="text-2xl font-bold mb-3" style={{ color: "var(--foreground)" }}>When AI and Real Life Encounter Each Other</h2><p>Dan and Walter gave Christchurch AI the first public glimpse of an AI agent designed to facilitate conversations between couples. Drawing on Walter’s decades of psychotherapy experience, the project helps two people listen to one another and work through difficult conversations together. The demonstration prompted a lively discussion about human connection, bias, and where professional judgement remains essential.</p></div>
+          <div className="rounded-2xl border p-6" style={{ borderColor: "var(--border)", background: "var(--muted)" }}><div className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: "var(--accent)" }}>Demo 2 · Ed Dijamco</div><h2 className="text-2xl font-bold mb-3" style={{ color: "var(--foreground)" }}>Monday Morning, 10 Projects, One Priority List</h2><p>Ed shared how he applied PMI’s CPMAI framework to create an AI-powered morning triage that consolidates projects, emails, Jira notifications, Confluence updates, and a calendar into one ranked priority list. His read-only workflow keeps client-data guardrails and human decision-making in place: start with the problem, map the data before prompting, and improve the system one mistake at a time.</p></div>
+          <div className="rounded-2xl border p-6" style={{ borderColor: "var(--border)", background: "var(--muted)" }}><div className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: "var(--accent)" }}>Demo 3 · Bruno Ynoue</div><h2 className="text-2xl font-bold mb-3" style={{ color: "var(--foreground)" }}>AI Tools for the Factory Floor</h2><p>Bruno shared practical AI tools for factory operations: capturing skilled operators’ knowledge on camera, comparing it with machine manuals, and turning it into multilingual SOPs and assessments. One Gisborne project produced 50 SOPs in less than two weeks. He also demonstrated thermal-camera alerts, computer vision for quality control, shift handover reports, and an agent connected to production systems and WhatsApp.</p></div>
+          <div className="rounded-2xl border p-6" style={{ borderColor: "var(--border)", background: "var(--muted)" }}><div className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: "var(--accent)" }}>Demo 4 · Andrew Crump</div><h2 className="text-2xl font-bold mb-3" style={{ color: "var(--foreground)" }}>Training Multi-Lingual SWE Agents</h2><p>Andrew took us behind the scenes of SWE-smith, an open-source toolkit that generates synthetic training data for software engineering agents. He demonstrated extending the toolkit beyond Python to Go with Tree-sitter and Docker, showing how coding agents can learn to solve reproducible problems across more programming languages.</p></div>
+
+          <div><h2 className="text-2xl font-bold mb-4" style={{ color: "var(--foreground)" }}>Christmas raffle prizes</h2><ul className="space-y-2"><li>Three Christchurch AI coffee mugs</li><li>Two Christchurch AI stickers</li><li><em>Marketing Yourself</em> by Caelan Huntress</li><li>Two AI Agent Assessments, worth $1,000 each</li><li>A complimentary full-day AI Agent Accelerator admission</li></ul></div>
+          <p>Thank you to everyone who joined us for the demos, networking, food, drinks, and festivities — and to our sponsor, the <a href="https://ai-coaching.academy/" target="_blank" rel="noopener noreferrer" className="underline">AI Coaching Academy</a>.</p>
+        </section>
+
+        <section className="mt-12" aria-labelledby="gallery-heading"><h2 id="gallery-heading" className="text-2xl font-bold mb-4" style={{ color: "var(--foreground)" }}>Event photo gallery</h2><div className="grid grid-cols-2 md:grid-cols-3 gap-3">{gallery.map(([file, alt]) => <figure key={file}><Image src={`${imageBase}${file}`} alt={alt} width={1000} height={700} className="w-full h-44 object-cover rounded-lg" /><figcaption className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>{alt}</figcaption></figure>)}</div><h3 className="text-xl font-bold mt-10 mb-4" style={{ color: "var(--foreground)" }}>AI-transformed selfies</h3><div className="grid grid-cols-2 md:grid-cols-3 gap-3">{selfies.map((file) => <Image key={file} src={`${imageBase}${file}`} alt="AI-transformed holiday party selfie" width={825} height={1100} className="w-full h-64 object-contain rounded-lg" style={{ background: "var(--muted)" }} />)}</div></section>
+
+        <div className="mt-12 pt-8 border-t" style={{ borderColor: "var(--border)" }}><p className="font-semibold mb-3" style={{ color: "var(--foreground)" }}>More from Christchurch AI</p><ul className="space-y-2 text-sm" style={{ color: "var(--text-muted)" }}><li><a href={meetupUrl} target="_blank" rel="noopener noreferrer" className="underline">View the original Meetup event listing →</a></li><li><Link href="/past-events" className="underline">Browse all past events</Link></li></ul></div>
+      </article>
+    </div>
   );
 }
