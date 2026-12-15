@@ -325,6 +325,29 @@ export const COMMUNITY_EVENTS: CommunityEvent[] = [
       },
     ],
   },
+  {
+    slug: "grok-bot-hackathon-january-2027",
+    month: "January",
+    year: 2027,
+    date: "Friday, 15 January 2027",
+    time: "1:00 - 4:00 PM NZDT",
+    startDate: "2027-01-15T13:00:00+13:00",
+    endDate: "2027-01-15T16:00:00+13:00",
+    title: "Grok Bot Hackathon",
+    description:
+      "Explore how Grok Bot can be used to solve real-world challenges in an interactive hackathon. Bring a laptop with Grok Bot installed and earn some free tokens.",
+    venue: "EPIC Innovation Centre, 78-100 Manchester St, Christchurch",
+    mapsUrl: "https://maps.google.com/?q=EPIC+Innovation+Christchurch",
+    meetupUrl: "https://www.meetup.com/christchurch-ai/events/317444522/",
+    image: "https://secure.meetupstatic.com/photos/event/6/6/b/4/highres_537566292.jpeg",
+    talks: [
+      {
+        speaker: "Christchurch AI community",
+        title: "An interactive Grok Bot hackathon",
+        bio: "Work through real-world challenges, build with Grok Bot, and share practical takeaways with the community.",
+      },
+    ],
+  },
 ];
 
 export function getUpcomingEvents(now = new Date()) {
