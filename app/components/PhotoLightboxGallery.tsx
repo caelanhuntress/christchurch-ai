@@ -8,9 +8,10 @@ type GalleryPhoto = [file: string, alt: string];
 type PhotoLightboxGalleryProps = {
   photos: GalleryPhoto[];
   imageBase: string;
+  variant?: "default" | "portrait";
 };
 
-export default function PhotoLightboxGallery({ photos, imageBase }: PhotoLightboxGalleryProps) {
+export default function PhotoLightboxGallery({ photos, imageBase, variant = "default" }: PhotoLightboxGalleryProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   const close = () => setActiveIndex(null);
@@ -39,7 +40,7 @@ export default function PhotoLightboxGallery({ photos, imageBase }: PhotoLightbo
           Start slideshow →
         </button>
       </div>
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+      <div className={`grid ${variant === "portrait" ? "grid-cols-3" : "grid-cols-2 md:grid-cols-3"} gap-3`}>
         {photos.map(([file, alt], index) => (
           <figure key={file}>
             <button
@@ -48,7 +49,7 @@ export default function PhotoLightboxGallery({ photos, imageBase }: PhotoLightbo
               className="block w-full text-left cursor-zoom-in rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
               aria-label={`Open photo: ${alt}`}
             >
-              <Image src={`${imageBase}${file}`} alt={alt} width={1000} height={700} className="w-full h-44 object-cover rounded-lg" />
+              <Image src={`${imageBase}${file}`} alt={alt} width={1000} height={variant === "portrait" ? 1778 : 700} className={`w-full ${variant === "portrait" ? "aspect-[9/16] h-auto" : "h-44"} object-cover rounded-lg`} />
             </button>
             <figcaption className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>{alt}</figcaption>
           </figure>
