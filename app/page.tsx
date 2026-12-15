@@ -51,6 +51,15 @@ export default function Home() {
         {/* Nav */}
         <SiteHeader homeMode />
 
+        {/* Opening parallax image */}
+        <section
+          aria-label="Christchurch AI community"
+          className="relative min-h-[100svh] w-full bg-cover bg-center bg-fixed"
+          style={{ backgroundImage: "url('/chchai-featured.png')", backgroundAttachment: "fixed" }}
+        >
+          <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, rgba(15,23,42,0.12), rgba(15,23,42,0.38))" }} />
+        </section>
+
         {/* Hero */}
         <section className="px-6 py-24 text-center max-w-4xl mx-auto">
           <div className="inline-block px-3 py-1 rounded-full text-xs font-medium mb-6 border"
