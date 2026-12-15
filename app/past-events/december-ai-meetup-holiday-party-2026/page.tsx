@@ -55,6 +55,14 @@ const gallery: [string, string][] = [
 
 const selfies = ["chchai1226-anime-selfie-1.png", "chchai1226-anime-selfie-2.png", "chchai1226-anime-selfie-3.png", "chchai1226-anime-selfie-4.png", "chchai1226-anime-selfie-5.png", "chchai1226-anime-selfie-6.png", "chchai1226-anime-selfie-7.png", "chchai1226-anime-selfie-8.png", "chchai1226-anime-selfie-9.png"];
 
+const resourcePhotos: [string, string][] = [
+  ["chchai1226-audience-1.jpg", "Christchurch AI meetup audience"],
+  ["chchai1226-food-1.jpg", "Food and refreshments at the holiday party"],
+  ["chchai1226-audience-2.jpg", "Christchurch AI meetup audience discussion"],
+  ["chchai1226-food-2.jpg", "Food and refreshments at the holiday party"],
+  ["chchai1226-audience-3.jpg", "Audience participation during the evening"],
+];
+
 function HoverDemoImage({ original, cartoon, alt }: { original: string; cartoon: string; alt: string }) {
   return <div className="group relative w-full h-[350px] overflow-hidden rounded-xl" aria-label="Hover to view the AI cartoon version">
     <Image src={`${imageBase}${original}`} alt={alt} fill sizes="(max-width: 768px) 100vw, 720px" className="object-cover transition-opacity duration-300 group-hover:opacity-0" />
@@ -88,6 +96,7 @@ export default function December2026PastEventPage() {
         <section className="rounded-2xl border p-6 mb-10" style={{ borderColor: "var(--border)", background: "var(--muted)" }}>
           <div className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: "var(--accent)" }}>Event resources</div>
           <a href="https://ai-coaching-academy.s3.amazonaws.com/slides/2026/chchai-1226.pdf" target="_blank" rel="noopener noreferrer" className="inline-block px-6 py-3 rounded-full font-semibold transition-opacity hover:opacity-90" style={{ background: "var(--accent)", color: "#ffffff" }}>Download the Slides →</a>
+          <div className="mt-6 space-y-4">{resourcePhotos.map(([file, alt]) => <Image key={file} src={`${imageBase}${file}`} alt={alt} width={1200} height={800} className="w-full h-auto rounded-xl" />)}</div>
         </section>
 
         <section className="space-y-8 text-base leading-relaxed" style={{ color: "var(--text-muted)" }}>
