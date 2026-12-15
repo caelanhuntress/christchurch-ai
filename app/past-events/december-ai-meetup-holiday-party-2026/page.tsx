@@ -53,7 +53,17 @@ const gallery: [string, string][] = [
   ["chchai1226-cmh-speaking-1.jpg", "Closing announcements and thanks"],
 ];
 
-const selfies = ["chchai1226-anime-selfie-1.png", "chchai1226-anime-selfie-2.png", "chchai1226-anime-selfie-3.png", "chchai1226-anime-selfie-4.png", "chchai1226-anime-selfie-5.png", "chchai1226-anime-selfie-6.png", "chchai1226-anime-selfie-7.png", "chchai1226-anime-selfie-8.png", "chchai1226-anime-selfie-9.png"];
+const selfieGallery: [string, string][] = [
+  ["chchai1226-anime-selfie-1.png", "AI cartoon selfie 1"],
+  ["chchai1226-anime-selfie-2.png", "AI cartoon selfie 2"],
+  ["chchai1226-anime-selfie-3.png", "AI cartoon selfie 3"],
+  ["chchai1226-anime-selfie-4.png", "AI cartoon selfie 4"],
+  ["chchai1226-anime-selfie-5.png", "AI cartoon selfie 5"],
+  ["chchai1226-anime-selfie-6.png", "AI cartoon selfie 6"],
+  ["chchai1226-anime-selfie-7.png", "AI cartoon selfie 7"],
+  ["chchai1226-anime-selfie-8.png", "AI cartoon selfie 8"],
+  ["chchai1226-anime-selfie-9.png", "AI cartoon selfie 9"],
+];
 
 const resourcePhotos: [string, string][] = [
   ["chchai1226-audience-1.jpg", "Christchurch AI meetup audience"],
@@ -112,7 +122,7 @@ export default function December2026PastEventPage() {
           <p>Thank you to everyone who joined us for the demos, networking, food, drinks, and festivities — and to our sponsor, the <a href="https://ai-coaching.academy/" target="_blank" rel="noopener noreferrer" className="underline">AI Coaching Academy</a>.</p>
         </section>
 
-        <section className="mt-12" aria-labelledby="gallery-heading"><h2 id="gallery-heading" className="text-2xl font-bold mb-4" style={{ color: "var(--foreground)" }}>Event photo gallery</h2><PhotoLightboxGallery photos={gallery} imageBase={imageBase} /><h3 className="text-xl font-bold mt-10 mb-4" style={{ color: "var(--foreground)" }}>AI cartoon selfies</h3><p className="mb-4" style={{ color: "var(--text-muted)" }}>After every selfie I asked, &apos;What was your favourite cartoon when you were a kid?&apos; and we used the style they named.</p><div className="grid grid-cols-3 gap-3">{selfies.map((file) => <Image key={file} src={`${imageBase}${file}`} alt="AI cartoon holiday party selfie" width={825} height={1100} className="w-full aspect-[3/4] object-contain rounded-lg" style={{ background: "var(--muted)" }} />)}</div></section>
+        <section className="mt-12" aria-labelledby="gallery-heading"><h2 id="gallery-heading" className="text-2xl font-bold mb-4" style={{ color: "var(--foreground)" }}>Event photo gallery</h2><PhotoLightboxGallery photos={gallery} imageBase={imageBase} /><h3 className="text-xl font-bold mt-10 mb-4" style={{ color: "var(--foreground)" }}>AI cartoon selfies</h3><p className="mb-4" style={{ color: "var(--text-muted)" }}>After every selfie I asked, &apos;What was your favourite cartoon when you were a kid?&apos; and we used the style they named.</p><PhotoLightboxGallery photos={selfieGallery} imageBase={imageBase} /><div className="mt-8 text-center"><a href="https://www.meetup.com/christchurch-ai/events/317444522/" target="_blank" rel="noopener noreferrer" className="inline-block rounded-full px-6 py-3 font-semibold transition-opacity hover:opacity-90" style={{ background: "var(--accent)", color: "#ffffff" }}>RSVP for the January Meetup →</a></div></section>
 
         <div className="mt-12 pt-8 border-t" style={{ borderColor: "var(--border)" }}><p className="font-semibold mb-3" style={{ color: "var(--foreground)" }}>More from Christchurch AI</p><ul className="space-y-2 text-sm" style={{ color: "var(--text-muted)" }}><li><a href={meetupUrl} target="_blank" rel="noopener noreferrer" className="underline">View the original Meetup event listing →</a></li><li><Link href="/past-events" className="underline">Browse all past events</Link></li></ul></div>
       </article>
