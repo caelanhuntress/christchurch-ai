@@ -302,6 +302,29 @@ export const COMMUNITY_EVENTS: CommunityEvent[] = [
       },
     ],
   },
+  {
+    slug: "december-ai-meetup-holiday-party-2026",
+    month: "December",
+    year: 2026,
+    date: "Monday, 14 December 2026",
+    time: "5:00 - 8:00 PM NZDT",
+    startDate: "2026-12-14T17:00:00+13:00",
+    endDate: "2026-12-14T20:00:00+13:00",
+    title: "December AI Meetup - Holiday Party",
+    description:
+      "Four local presenters share rapid-fire AI demos, followed by holiday-themed games, drinks, networking, and a festive end-of-year celebration for Christchurch's AI community.",
+    venue: "EPIC Innovation Centre, 78-100 Manchester St, Christchurch",
+    mapsUrl: "https://maps.google.com/?q=EPIC+Innovation+Christchurch",
+    meetupUrl: "https://www.meetup.com/christchurch-ai/events/317333987/",
+    image: "https://secure.meetupstatic.com/photos/event/6/a/9/8/highres_537027288.jpeg",
+    talks: [
+      {
+        speaker: "Christchurch AI community presenters",
+        title: "Four rapid-fire AI demos",
+        bio: "Four local presenters each have 10 minutes to show what they have been building with AI, with practical takeaways for the community.",
+      },
+    ],
+  },
 ];
 
 export function getUpcomingEvents(now = new Date()) {
